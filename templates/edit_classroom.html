@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Classroom</h1>
+    <p>Update room details and save changes.</p>
+</div>
+<section class="card">
+    <h2>Room Details</h2>
+    <form method="POST" class="form-grid">
+        <label for="room_no">Room Number</label>
+        <input type="text" id="room_no" name="room_no" value="{{ classroom.room_no }}" required>
+
+        <label for="room_type">Room Type</label>
+        <select id="room_type" name="room_type" required>
+            <option value="Classroom" {% if classroom.room_type != 'Lab' %}selected{% endif %}>Classroom</option>
+            <option value="Lab" {% if classroom.room_type == 'Lab' %}selected{% endif %}>Lab</option>
+        </select>
+
+        <button type="submit" class="btn">Update Classroom</button>
+        <a class="btn btn-secondary" href="{{ url_for('add_classroom') }}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

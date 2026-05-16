@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Teachers</h1>
+    <p>Add faculty and link each teacher to a subject and year.</p>
+</div>
+
+<section class="card">
+    <h2>Add Teacher</h2>
+    <form method="POST" class="form-grid">
+        <label for="name">Teacher Name</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Match subject name exactly" required>
+
+        <label for="year">Year</label>
+        <select id="year" name="year" required>
+            <option value="2nd">2nd Year</option>
+            <option value="3rd">3rd Year</option>
+        </select>
+
+        <button type="submit" class="btn">Add Teacher</button>
+    </form>
+</section>
+
+<section class="card">
+    <h3>Teacher List</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.id }}</td>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.subject }}</td>
+                    <td>{{ teacher.year }}</td>
+                    <td class="actions-cell">
+                        <a class="btn action-btn edit-btn" href="{{ url_for('edit_teacher', teacher_id=teacher.id) }}">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_teacher', teacher_id=teacher.id) }}" onsubmit="return confirm('Delete this teacher?');">
+                            <button type="submit" class="btn action-btn delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No teachers added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+{% endblock %}

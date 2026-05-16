@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Subject</h1>
+    <p>Update subject details and save changes.</p>
+</div>
+<section class="card">
+    <h2>Subject Details</h2>
+    <form method="POST" class="form-grid">
+        <label for="name">Subject Name</label>
+        <input type="text" id="name" name="name" value="{{ subject.name }}" required>
+
+        <label for="year">Year</label>
+        <select id="year" name="year" required>
+            <option value="2nd" {% if subject.year == '2nd' %}selected{% endif %}>2nd Year</option>
+            <option value="3rd" {% if subject.year == '3rd' %}selected{% endif %}>3rd Year</option>
+        </select>
+
+        <label for="subject_type">Subject Type</label>
+        <select id="subject_type" name="subject_type" required>
+            <option value="Theory" {% if subject.subject_type == 'Theory' %}selected{% endif %}>Theory</option>
+            <option value="Lab" {% if subject.subject_type == 'Lab' %}selected{% endif %}>Lab / Practical</option>
+        </select>
+
+        <label for="lectures_per_week">Lectures Per Week</label>
+        <input type="number" id="lectures_per_week" name="lectures_per_week" min="1" value="{{ subject.lectures_per_week }}" required>
+
+        <button type="submit" class="btn">Update Subject</button>
+        <a class="btn btn-secondary" href="{{ url_for('add_subject') }}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

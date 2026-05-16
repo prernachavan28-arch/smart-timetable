@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Generated Timetable</h1>
+    <p>Auto-generated schedule based on subject requirements and resource constraints.</p>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('export_timetable_csv') }}" class="btn">Export CSV</a>
+    <a href="{{ url_for('export_timetable_pdf') }}" class="btn btn-secondary">Export PDF</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+{% if timetable_rows %}
+
+<div class="table-wrap">
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Year</th>
+                <th>Subject</th>
+                <th>Type</th>
+                <th>Teacher</th>
+                <th>Classroom</th>
+                <th>Time Slot</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in timetable_rows %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.year }}</td>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.subject_type }}</td>
+                <td>{{ row.teacher }}</td>
+                <td>{{ row.classroom }}</td>
+                <td>{{ row.timeslot }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+
+<div class="empty-box">
+    <p>No timetable generated yet. Go to the dashboard and click <strong>Generate Timetable</strong>.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

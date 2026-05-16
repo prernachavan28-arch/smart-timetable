@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Smart Timetable Optimization" }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="theme-dark">
+
+{% if request.endpoint != 'login' %}
+<header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="{{ url_for('dashboard') }}" class="nav-brand">
+            <span class="nav-brand-icon" aria-hidden="true">ST</span>
+            <span class="nav-brand-text">
+                <strong>Smart Timetable</strong>
+                <span>Optimization System</span>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+            <a href="{{ url_for('add_teacher') }}" {% if request.endpoint in ['add_teacher', 'edit_teacher'] %}class="active"{% endif %}>Teachers</a>
+            <a href="{{ url_for('add_subject') }}" {% if request.endpoint in ['add_subject', 'edit_subject'] %}class="active"{% endif %}>Subjects</a>
+            <a href="{{ url_for('add_classroom') }}" {% if request.endpoint in ['add_classroom', 'edit_classroom'] %}class="active"{% endif %}>Classrooms</a>
+            <a href="{{ url_for('add_timeslot') }}" {% if request.endpoint in ['add_timeslot', 'edit_timeslot'] %}class="active"{% endif %}>Time Slots</a>
+            <a href="{{ url_for('view_timetable') }}" {% if request.endpoint == 'view_timetable' %}class="active"{% endif %}>Timetable</a>
+
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" class="btn-ghost" aria-label="Toggle color theme">Theme</button>
+                <a href="{{ url_for('logout') }}" class="btn-ghost">Logout</a>
+            </div>
+        </div>
+    </nav>
+</header>
+{% endif %}
+
+<main class="{% if request.endpoint == 'login' %}auth-wrap{% else %}container{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-wrapper" role="status" aria-live="polite">
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+{% if request.endpoint != 'login' %}
+<footer class="site-footer">
+    Smart Timetable Optimization System &mdash; Academic scheduling assistant
+</footer>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

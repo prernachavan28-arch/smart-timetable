@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card auth-card centered-card">
+    <span class="auth-badge">Admin Portal</span>
+    <h2>Sign in</h2>
+    <p class="subtext">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+
+    <form method="POST" class="form-grid">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn btn-lg">Sign in</button>
+    </form>
+</section>
+{% endblock %}

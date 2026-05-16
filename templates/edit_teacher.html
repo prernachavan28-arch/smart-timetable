@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Edit Teacher</h1>
+    <p>Update teacher details and save changes.</p>
+</div>
+
+<section class="card">
+    <h2>Teacher Details</h2>
+    <form method="POST" class="form-grid">
+        <label for="name">Teacher Name</label>
+        <input type="text" id="name" name="name" value="{{ teacher.name }}" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" value="{{ teacher.subject }}" required>
+
+        <label for="year">Year</label>
+        <select id="year" name="year" required>
+            <option value="2nd" {% if teacher.year == '2nd' %}selected{% endif %}>2nd Year</option>
+            <option value="3rd" {% if teacher.year == '3rd' %}selected{% endif %}>3rd Year</option>
+        </select>
+
+        <button type="submit" class="btn">Update Teacher</button>
+        <a class="btn btn-secondary" href="{{ url_for('add_teacher') }}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

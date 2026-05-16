@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Overview of your academic resources. Add data, then generate an optimized timetable.</p>
+</div>
+
+<div class="stats-grid">
+    <a href="{{ url_for('add_teacher') }}" class="card-link">
+        <div class="stat-card">
+            <h3>Teachers</h3>
+            <p>{{ counts.teachers }}</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('add_subject') }}" class="card-link">
+        <div class="stat-card">
+            <h3>Subjects</h3>
+            <p>{{ counts.subjects }}</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('add_classroom') }}" class="card-link">
+        <div class="stat-card">
+            <h3>Classrooms</h3>
+            <p>{{ counts.classrooms }}</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('add_timeslot') }}" class="card-link">
+        <div class="stat-card">
+            <h3>Time Slots</h3>
+            <p>{{ counts.timeslots }}</p>
+        </div>
+    </a>
+
+    <a href="{{ url_for('view_timetable') }}" class="card-link">
+        <div class="stat-card stat-card--highlight">
+            <h3>Timetable Entries</h3>
+            <p>{{ counts.timetable_entries }}</p>
+        </div>
+    </a>
+</div>
+
+<div class="cta-panel">
+    <div>
+        <h3>Generate Timetable</h3>
+        <p>Run the optimizer to assign subjects, teachers, rooms, and slots automatically.</p>
+    </div>
+    <form action="{{ url_for('generate_timetable') }}" method="POST">
+        <button class="btn btn-lg" type="submit">Generate Timetable</button>
+    </form>
+</div>
+
+{% endblock %}

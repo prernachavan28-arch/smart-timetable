@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Time Slot</h1>
+    <p>Update day or slot timing and save changes.</p>
+</div>
+<section class="card">
+    <h2>Slot Details</h2>
+    <form method="POST" class="form-grid">
+        <label for="day">Day</label>
+        <select id="day" name="day" required>
+            <option value="Monday" {% if timeslot.day == 'Monday' %}selected{% endif %}>Monday</option>
+            <option value="Tuesday" {% if timeslot.day == 'Tuesday' %}selected{% endif %}>Tuesday</option>
+            <option value="Wednesday" {% if timeslot.day == 'Wednesday' %}selected{% endif %}>Wednesday</option>
+            <option value="Thursday" {% if timeslot.day == 'Thursday' %}selected{% endif %}>Thursday</option>
+            <option value="Friday" {% if timeslot.day == 'Friday' %}selected{% endif %}>Friday</option>
+            <option value="Saturday" {% if timeslot.day == 'Saturday' %}selected{% endif %}>Saturday</option>
+        </select>
+
+        <label for="slot">Slot</label>
+        <input type="text" id="slot" name="slot" value="{{ timeslot.slot }}" required>
+
+        <button type="submit" class="btn">Update Time Slot</button>
+        <a class="btn btn-secondary" href="{{ url_for('add_timeslot') }}">Cancel</a>
+    </form>
+</section>
+{% endblock %}
